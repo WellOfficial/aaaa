@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cute Blue Tools 💙 Mobile App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #64b5f6;
+            --secondary-blue: #4dd0e1;
+            --light-blue: #e3f2fd;
+            --dark-blue: #1565c0;
+            --white: #ffffff;
+            --shadow: 0 8px 20px rgba(100, 181, 246, 0.25);
+            --radius: 24px;
+        }
+
+        /* Reset & Base Styles */
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--light-blue);
+            background-image: radial-gradient(#90caf9 1px, transparent 1px);
+            background-size: 20px 20px;
+            min-height: 100vh;
+            color: #555;
+            -webkit-tap-highlight-color: transparent; /* ลบสีไฮไลท์ตอนกดบนมือถือ */
+            overscroll-behavior-y: none; /* ป้องกันการดึงขอบจอเด้ง */
+        }
+
+        .main-container {
+            max-width: 600px; /* จำกัดความกว้างให้เหมือนแอปมือถือ */
+            margin: 0 auto;
+            padding: 15px;
+            padding-bottom: 80px; /* เผื่อที่ด้านล่าง */
+        }
+
+        /* Header */
+        .header-section {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-cartoon {
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 { font-size: 1.5rem; font-weight: 600; color: var(--dark-blue); margin-bottom: 5px; }
+        p.text-muted { font-size: 0.9rem; margin-bottom: 0; }
+
+        /* --- Mobile Navigation (Horizontal Scroll) --- */
+        .nav-scroll-container {
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch; /* เลื่อนลื่นๆ บน iOS */
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            scrollbar-width: none; /* ซ่อน Scrollbar Firefox */
+        }
+        .nav-scroll-container::-webkit-scrollbar { display: none; /* ซ่อน Scrollbar Chrome */ }
+
+        .nav-pills {
+            display: inline-flex;
+            flex-wrap: nowrap;
+            gap: 8px;
+        }
+
+        .nav-pills .nav-link {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            box-shadow: 0 4px 10px rgba(100, 181, 246, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Tool Cards */
+        .tool-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px 20px;
+            box-shadow: var(--shadow);
+            border: none;
+            min-height: 400px;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-title {
+            color: var(--dark-blue);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Inputs & Buttons Mobile Optimized */
+        .form-control, .form-select {
+            border-radius: 15px;
+            border: 2px solid #bbdefb;
+            padding: 12px 15px;
+            font-size: 16px !important; /* ป้องกัน iOS ซูมตอนพิมพ์ */
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: none;
+        }
+
+        .btn-custom {
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 50px;
+            padding: 12px;
+            border: none;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(100, 181, 246, 0.3);
+            width: 100%;
+            margin-top: 15px;
+        }
+        .btn-custom:active { transform: scale(0.98); }
+
+        /* Calculator Grid Mobile */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+        .calc-btn {
+            padding: 15px 0;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            border: none;
+            background: #f1f8e9;
+            color: #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .calc-btn:active { background-color: #dcedc8; transform: scale(0.95); }
+        .calc-btn.sci { font-size: 0.8rem; background: #e0f7fa; color: #006064; font-weight: bold; }
+        .calc-btn.operator { background: #bbdefb; color: var(--dark-blue); }
+        .calc-btn.equal { background: var(--primary-blue); color: white; grid-column: span 2; }
+        
+        .calc-display {
+            grid-column: span 5;
+            background: #fafafa;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: right;
+            font-size: 1.8rem; /* ตัวเลขใหญ่ขึ้น */
+            margin-bottom: 10px;
+            color: var(--dark-blue);
+            word-wrap: break-word;
+            min-height: 70px;
+        }
+
+        /* Result Box */
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e1f5fe;
+            border-radius: 15px;
+            color: var(--dark-blue);
+            text-align: center;
+            font-size: 1.3rem;
+            display: none; 
+            flex-direction: column;
+            justify-content: center;
+            min-height: 80px;
+        }
+        
+        .cute-sticker {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 60px;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Timer Styles */
+        .timer-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .timer-circle-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid #f0f0f0;
+        }
+        .timer-spinner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid transparent;
+            border-top-color: var(--primary-blue);
+            border-right-color: var(--secondary-blue);
+            transition: all 0.3s;
+        }
+        .timer-text { font-size: 2.8rem; font-weight: 600; color: var(--dark-blue); z-index: 2; }
+        .timer-running .timer-spinner { animation: spin 2s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="header-section">
+        <div class="header-cartoon">🐳 ☁️ ✨</div>
+        <h1>Cute Tools App</h1>
+        <p class="text-muted">เครื่องมือพกพา ธีมสดใส</p>
+    </div>
+
+    <div class="nav-scroll-container">
+        <ul class="nav nav-pills" id="pills-tab">
+            <li class="nav-item"><button class="nav-link active" id="btn-random" onclick="showTool('random')"><i class="fas fa-dice"></i> สุ่มของ</button></li>
+            <li class="nav-item"><button class="nav-link" id="btn-calculator" onclick="showTool('calculator')"><i class="fas fa-calculator"></i> คิดเลข</button></li>
+            <li class="nav-item"><button class="nav-link" id="btn-timer" onclick="showTool('timer')"><i class="fas fa-clock"></i> เวลา</button></li>
+            <li class="nav-item"><button class="nav-link" id="btn-currency" onclick="showTool('currency')"><i class="fas fa-coins"></i> ค่าเงิน</button></li>
+            <li class="nav-item"><button class="nav-link" id="btn-converter" onclick="showTool('converter')"><i class="fas fa-ruler-combined"></i> แปลงหน่วย</button></li>
+        </ul>
+    </div>
+
+    <div class="tab-content">
+
+        <div id="tool-random" class="tool-card">
+            <h3 class="card-title">🎲 ระบบสุ่ม (Slot)</h3>
+            <ul class="nav nav-tabs mb-3 border-0 justify-content-center">
+                <li class="nav-item"><a class="nav-link active" href="#" onclick="switchRandomMode('word', this)">ชื่อ/รางวัล</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="switchRandomMode('num', this)">ตัวเลข</a></li>
+            </ul>
+
+            <div id="random-word-box">
+                <textarea id="word-list" class="form-control mb-3" rows="3" placeholder="ใส่รายชื่อ (คั่นด้วยจุลภาค , หรือขึ้นบรรทัดใหม่)"></textarea>
+                <button class="btn-custom" onclick="randomWordSlot()">🎰 หมุนสล็อต!</button>
+            </div>
+
+            <div id="random-num-box" style="display:none;">
+                <div class="row g-2 mb-3">
+                    <div class="col-6"><input type="number" id="min-num" class="form-control text-center" placeholder="ต่ำสุด"></div>
+                    <div class="col-6"><input type="number" id="max-num" class="form-control text-center" placeholder="สูงสุด"></div>
+                </div>
+                <button class="btn-custom" onclick="randomNumber()">สุ่มตัวเลข!</button>
+            </div>
+
+            <div id="result-random" class="result-box"></div>
+            <img src="https://cdn-icons-png.flaticon.com/512/4193/4193246.png" class="cute-sticker" alt="cloud">
+        </div>
+
+        <div id="tool-calculator" class="tool-card" style="display:none;">
+            <h3 class="card-title">🧮 เครื่องคิดเลข</h3>
+            <div class="calc-grid">
+                <div class="calc-display" id="calc-display">0</div>
+                
+                <button class="calc-btn sci" onclick="appendCalc('sin(')">sin</button>
+                <button class="calc-btn sci" onclick="appendCalc('cos(')">cos</button>
+                <button class="calc-btn sci" onclick="appendCalc('tan(')">tan</button>
+                <button class="calc-btn sci" onclick="appendCalc('(')">(</button>
+                <button class="calc-btn sci" onclick="appendCalc(')')">)</button>
+
+                <button class="calc-btn sci" onclick="appendCalc('^')">^</button>
+                <button class="calc-btn sci" onclick="appendCalc('sqrt(')">√</button>
+                <button class="calc-btn sci" onclick="appendCalc('log(')">log</button>
+                <button class="calc-btn sci" onclick="appendCalc('pi')">π</button>
+                <button class="calc-btn operator" onclick="clearCalc()">AC</button>
+
+                <button class="calc-btn" onclick="appendCalc('7')">7</button>
+                <button class="calc-btn" onclick="appendCalc('8')">8</button>
+                <button class="calc-btn" onclick="appendCalc('9')">9</button>
+                <button class="calc-btn operator" onclick="backspace()"><i class="fas fa-backspace"></i></button>
+                <button class="calc-btn operator" onclick="appendCalc('/')">÷</button>
+
+                <button class="calc-btn" onclick="appendCalc('4')">4</button>
+                <button class="calc-btn" onclick="appendCalc('5')">5</button>
+                <button class="calc-btn" onclick="appendCalc('6')">6</button>
+                <button class="calc-btn operator" onclick="appendCalc('*')">×</button>
+                <button class="calc-btn operator" onclick="appendCalc('-')">-</button>
+
+                <button class="calc-btn" onclick="appendCalc('1')">1</button>
+                <button class="calc-btn" onclick="appendCalc('2')">2</button>
+                <button class="calc-btn" onclick="appendCalc('3')">3</button>
+                <button class="calc-btn operator" onclick="appendCalc('+')">+</button>
+                <button class="calc-btn" onclick="appendCalc('.')">.</button>
+
+                <button class="calc-btn" onclick="appendCalc('0')" style="grid-column: span 2;">0</button>
+                <button class="calc-btn equal" onclick="calculate()" style="grid-column: span 3;">=</button>
+            </div>
+        </div>
+
+        <div id="tool-timer" class="tool-card text-center" style="display:none;">
+            <h3 class="card-title">⏳ นาฬิกา</h3>
+            
+            <div class="btn-group w-100 mb-4" role="group">
+                <button type="button" class="btn btn-outline-primary active" onclick="switchTimerMode('stopwatch')" id="tab-stopwatch">จับเวลา</button>
+                <button type="button" class="btn btn-outline-primary" onclick="switchTimerMode('countdown')" id="tab-countdown">นับถอยหลัง</button>
+            </div>
+
+            <div id="timer-anime-box" class="timer-wrapper">
+                <div class="timer-circle-bg"></div>
+                <div class="timer-spinner"></div>
+                <div class="timer-text" id="timer-display">00:00:00</div>
+            </div>
+
+            <div id="controls-stopwatch" class="mt-4">
+                <button id="btn-sw-toggle" class="btn btn-primary rounded-pill px-5 py-2 shadow-sm" onclick="toggleStopwatch()">เริ่ม</button>
+                <button class="btn btn-danger rounded-pill px-4 py-2 shadow-sm" onclick="resetStopwatch()">รีเซ็ต</button>
+            </div>
+
+            <div id="controls-countdown" class="mt-3" style="display:none;">
+                <div class="d-flex justify-content-center gap-2 mb-3">
+                    <button class="btn btn-sm btn-info text-white rounded-pill px-3" onclick="setCountdown(5)">5m</button>
+                    <button class="btn btn-sm btn-info text-white rounded-pill px-3" onclick="setCountdown(10)">10m</button>
+                    <button class="btn btn-sm btn-info text-white rounded-pill px-3" onclick="setCountdown(15)">15m</button>
+                </div>
+                <div class="input-group mb-3 justify-content-center px-4">
+                    <input type="number" id="cd-min" class="form-control text-center" placeholder="นาที" inputmode="numeric" oninput="updateDisplayFromInput()">
+                    <input type="number" id="cd-sec" class="form-control text-center" placeholder="วินาที" inputmode="numeric" oninput="updateDisplayFromInput()">
+                </div>
+                <button id="btn-cd-toggle" class="btn btn-primary rounded-pill px-4 py-2 w-100 mb-2" onclick="toggleCountdown()">เริ่มนับถอยหลัง</button>
+                <button class="btn btn-danger rounded-pill px-4 py-2 w-100" onclick="resetCountdown()">รีเซ็ต</button>
+            </div>
+            <img src="https://cdn-icons-png.flaticon.com/512/850/850960.png" class="cute-sticker" alt="clock">
+        </div>
+
+        <div id="tool-currency" class="tool-card" style="display:none;">
+            <h3 class="card-title">💰 แปลงค่าเงิน</h3>
+            <div class="alert alert-warning text-center p-2" style="font-size:0.8rem;">
+                *อัตราแลกเปลี่ยนโดยประมาณ (Mock)
+            </div>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label class="form-label">จำนวนเงิน</label>
+                    <input type="number" id="curr-amount" class="form-control" placeholder="ระบุจำนวน" inputmode="decimal">
+                </div>
+                <div class="col-6">
+                    <label class="form-label">จาก</label>
+                    <select id="curr-from" class="form-select"></select>
+                </div>
+                <div class="col-6">
+                    <label class="form-label">เป็น</label>
+                    <select id="curr-to" class="form-select"></select>
+                </div>
+            </div>
+            <button class="btn-custom" onclick="convertCurrency()">คำนวณ</button>
+            <div id="result-currency" class="result-box"></div>
+        </div>
+
+        <div id="tool-converter" class="tool-card" style="display:none;">
+            <h3 class="card-title">📏 แปลงหน่วย</h3>
+            <div class="row g-3">
+                <div class="col-12">
+                    <input type="number" id="conv-input" class="form-control" placeholder="ใส่ตัวเลข..." inputmode="decimal">
+                </div>
+                <div class="col-6">
+                    <select id="unit-from" class="form-select">
+                        <option value="mm">mm</option><option value="cm" selected>cm</option>
+                        <option value="m">m</option><option value="km">km</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <select id="unit-to" class="form-select">
+                        <option value="mm">mm</option><option value="cm">cm</option>
+                        <option value="m" selected>m</option><option value="km">km</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-custom" onclick="convertUnit()">แปลงค่า</button>
+            <div id="result-converter" class="result-box"></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // --- Navigation ---
+    function showTool(toolId) {
+        document.querySelectorAll('.tool-card').forEach(c => c.style.display = 'none');
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        document.getElementById('tool-' + toolId).style.display = 'block';
+        document.getElementById('btn-' + toolId).classList.add('active');
+        // Scroll to top when changing tab
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 1. Random Logic ---
+    function switchRandomMode(mode, el) {
+        document.querySelectorAll('#tool-random .nav-link').forEach(link => link.classList.remove('active'));
+        el.classList.add('active');
+        if(mode === 'num') {
+            document.getElementById('random-num-box').style.display = 'block';
+            document.getElementById('random-word-box').style.display = 'none';
+        } else {
+            document.getElementById('random-num-box').style.display = 'none';
+            document.getElementById('random-word-box').style.display = 'block';
+        }
+        document.getElementById('result-random').style.display = 'none';
+    }
+
+    function randomWordSlot() {
+        const text = document.getElementById('word-list').value;
+        const resultBox = document.getElementById('result-random');
+        let items = text.split(/[\n,]+/).map(item => item.trim()).filter(item => item !== "");
+
+        if (items.length < 2) {
+            resultBox.style.display = 'flex';
+            resultBox.innerHTML = '<span class="text-danger">ใส่ชื่ออย่างน้อย 2 ชื่อนะ</span>';
+            return;
+        }
+
+        resultBox.style.display = 'flex';
+        let counter = 0;
+        let speed = 50; 
+        let maxIterations = 30; 
+
+        const spin = () => {
+            const randomItem = items[Math.floor(Math.random() * items.length)];
+            resultBox.innerHTML = `<span style="font-size:2rem; color:var(--secondary-blue);">${randomItem}</span>`;
+            
+            counter++;
+            if (counter < maxIterations) {
+                if (counter > maxIterations - 10) speed += 30; 
+                setTimeout(spin, speed);
+            } else {
+                const winner = items[Math.floor(Math.random() * items.length)];
+                resultBox.innerHTML = `<div class="text-success">🎉 ผู้โชคดีคือ<br><h1 style="font-size:2.5rem; margin-top:10px;">${winner}</h1></div>`;
+            }
+        };
+        spin();
+    }
+
+    function randomNumber() {
+        const min = parseInt(document.getElementById('min-num').value);
+        const max = parseInt(document.getElementById('max-num').value);
+        const resultBox = document.getElementById('result-random');
+        if (isNaN(min) || isNaN(max) || min >= max) return;
+        
+        let counter = 0;
+        resultBox.style.display = 'flex';
+        const spinNum = () => {
+            const tempVal = Math.floor(Math.random() * (max - min + 1)) + min;
+            resultBox.innerHTML = `<span style="font-size:3rem; color:#aaa;">${tempVal}</span>`;
+            if(counter++ < 20) {
+                setTimeout(spinNum, 50);
+            } else {
+                const finalVal = Math.floor(Math.random() * (max - min + 1)) + min;
+                resultBox.innerHTML = `<div class="text-primary">เลขที่ออก<br><h1 style="font-size:4rem;">${finalVal}</h1></div>`;
+            }
+        }
+        spinNum();
+    }
+
+    // --- 2. Calculator Logic ---
+    let calcScreen = document.getElementById('calc-display');
+    function appendCalc(val) {
+        if(calcScreen.innerText === '0') calcScreen.innerText = '';
+        calcScreen.innerText += val;
+    }
+    function clearCalc() { calcScreen.innerText = '0'; }
+    function backspace() {
+        let text = calcScreen.innerText;
+        calcScreen.innerText = text.length > 1 ? text.slice(0, -1) : '0';
+    }
+    function calculate() {
+        try {
+            let expr = calcScreen.innerText
+                .replace(/sin/g, 'Math.sin').replace(/cos/g, 'Math.cos').replace(/tan/g, 'Math.tan')
+                .replace(/log/g, 'Math.log10').replace(/sqrt/g, 'Math.sqrt').replace(/pi/g, 'Math.PI').replace(/\^/g, '**');
+            const result = Function('"use strict";return (' + expr + ')')();
+            calcScreen.innerText = parseFloat(result.toFixed(6));
+        } catch (e) {
+            calcScreen.innerText = 'Error';
+            setTimeout(clearCalc, 1000);
+        }
+    }
+
+    // --- 3. Timer Logic ---
+    let timerInterval;
+    let timerSeconds = 0;
+    let isRunning = false;
+    let mode = 'stopwatch';
+
+    function formatTime(totalSeconds) {
+        if (totalSeconds < 0) totalSeconds = 0;
+        const h = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+        const m = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+        const s = (totalSeconds % 60).toString().padStart(2, '0');
+        return `${h}:${m}:${s}`;
+    }
+
+    function switchTimerMode(newMode) {
+        resetStopwatch();
+        resetCountdown();
+        mode = newMode;
+        document.getElementById('tab-stopwatch').classList.toggle('active', mode === 'stopwatch');
+        document.getElementById('tab-countdown').classList.toggle('active', mode === 'countdown');
+        document.getElementById('controls-stopwatch').style.display = mode === 'stopwatch' ? 'block' : 'none';
+        document.getElementById('controls-countdown').style.display = mode === 'countdown' ? 'block' : 'none';
+    }
+
+    function toggleStopwatch() {
+        const btn = document.getElementById('btn-sw-toggle');
+        const animeBox = document.getElementById('timer-anime-box');
+        if (!isRunning) {
+            isRunning = true;
+            btn.innerText = 'หยุด';
+            btn.classList.replace('btn-primary', 'btn-warning');
+            animeBox.classList.add('timer-running');
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                document.getElementById('timer-display').innerText = formatTime(timerSeconds);
+            }, 1000);
+        } else {
+            isRunning = false;
+            clearInterval(timerInterval);
+            btn.innerText = 'ต่อ';
+            btn.classList.replace('btn-warning', 'btn-primary');
+            animeBox.classList.remove('timer-running');
+        }
+    }
+    function resetStopwatch() {
+        isRunning = false;
+        clearInterval(timerInterval);
+        timerSeconds = 0;
+        document.getElementById('timer-display').innerText = "00:00:00";
+        document.getElementById('timer-anime-box').classList.remove('timer-running');
+        document.getElementById('btn-sw-toggle').innerText = "เริ่ม";
+        document.getElementById('btn-sw-toggle').className = "btn btn-primary rounded-pill px-5 py-2 shadow-sm";
+    }
+
+    function updateDisplayFromInput() {
+        if(isRunning) return;
+        const m = parseInt(document.getElementById('cd-min').value) || 0;
+        const s = parseInt(document.getElementById('cd-sec').value) || 0;
+        timerSeconds = (m * 60) + s;
+        document.getElementById('timer-display').innerText = formatTime(timerSeconds);
+    }
+
+    function setCountdown(mins) {
+        document.getElementById('cd-min').value = mins;
+        document.getElementById('cd-sec').value = 0;
+        updateDisplayFromInput();
+    }
+
+    function toggleCountdown() {
+        const btn = document.getElementById('btn-cd-toggle');
+        const animeBox = document.getElementById('timer-anime-box');
+        if (!isRunning) {
+            if (timerSeconds <= 0) return alert('ตั้งเวลาก่อนนะ');
+            isRunning = true;
+            btn.innerText = 'หยุด';
+            btn.classList.replace('btn-primary', 'btn-warning');
+            animeBox.classList.add('timer-running');
+            document.getElementById('cd-min').disabled = true;
+            document.getElementById('cd-sec').disabled = true;
+
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                document.getElementById('timer-display').innerText = formatTime(timerSeconds);
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    animeBox.classList.remove('timer-running');
+                    btn.innerText = 'หมดเวลา!';
+                    btn.classList.replace('btn-warning', 'btn-danger');
+                    alert('หมดเวลาแล้วจ้า! ⏰');
+                    document.getElementById('cd-min').disabled = false;
+                    document.getElementById('cd-sec').disabled = false;
+                }
+            }, 1000);
+        } else {
+            isRunning = false;
+            clearInterval(timerInterval);
+            btn.innerText = 'นับต่อ';
+            btn.classList.replace('btn-warning', 'btn-primary');
+            animeBox.classList.remove('timer-running');
+            document.getElementById('cd-min').disabled = false;
+            document.getElementById('cd-sec').disabled = false;
+        }
+    }
+
+    function resetCountdown() {
+        isRunning = false;
+        clearInterval(timerInterval);
+        timerSeconds = 0;
+        document.getElementById('cd-min').value = '';
+        document.getElementById('cd-sec').value = '';
+        document.getElementById('cd-min').disabled = false;
+        document.getElementById('cd-sec').disabled = false;
+        document.getElementById('timer-display').innerText = "00:00:00";
+        document.getElementById('timer-anime-box').classList.remove('timer-running');
+        document.getElementById('btn-cd-toggle').innerText = "เริ่มนับถอยหลัง";
+        document.getElementById('btn-cd-toggle').className = "btn btn-primary rounded-pill px-4 py-2 w-100 mb-2";
+    }
+
+    // --- 4. Currency & Unit Logic ---
+    const rates = {
+        "THB": 1, "USD": 34.8, "EUR": 38.2, "JPY": 0.24, "GBP": 44.5, "CNY": 4.85, "KRW": 0.026,
+        "SGD": 26.1, "AUD": 23.2, "CAD": 25.8, "CHF": 40.5, "HKD": 4.45, "NZD": 21.5
+    };
+    const popularCurrencies = ["THB", "USD", "EUR", "JPY", "GBP", "CNY", "KRW"];
+
+    function initCurrency() {
+        const fromSel = document.getElementById('curr-from');
+        const toSel = document.getElementById('curr-to');
+        const createOpts = () => {
+            let html = '<optgroup label="⭐ ยอดนิยม">';
+            popularCurrencies.forEach(c => html += `<option value="${c}">${c}</option>`);
+            html += '</optgroup><optgroup label="อื่นๆ">';
+            Object.keys(rates).sort().forEach(c => {
+                if (!popularCurrencies.includes(c)) html += `<option value="${c}">${c}</option>`;
+            });
+            html += '</optgroup>';
+            return html;
+        };
+        fromSel.innerHTML = createOpts(); toSel.innerHTML = createOpts();
+        fromSel.value = "THB"; toSel.value = "USD";
+    }
+
+    function convertCurrency() {
+        const amount = parseFloat(document.getElementById('curr-amount').value);
+        const from = document.getElementById('curr-from').value;
+        const to = document.getElementById('curr-to').value;
+        const resultBox = document.getElementById('result-currency');
+        if (isNaN(amount)) return;
+        const finalVal = (amount * rates[from]) / rates[to];
+        resultBox.style.display = 'flex';
+        resultBox.innerHTML = `${amount} ${from} ≈ <strong>${finalVal.toLocaleString('en-US', {maximumFractionDigits: 2})} ${to}</strong>`;
+    }
+
+    function convertUnit() {
+        const val = parseFloat(document.getElementById('conv-input').value);
+        const from = document.getElementById('unit-from').value;
+        const to = document.getElementById('unit-to').value;
+        const resultBox = document.getElementById('result-converter');
+        if (isNaN(val)) return;
+        const ratesToMeter = { 'mm': 0.001, 'cm': 0.01, 'm': 1, 'km': 1000 };
+        const valInMeter = val * ratesToMeter[from];
+        const finalVal = valInMeter / ratesToMeter[to];
+        resultBox.style.display = 'flex';
+        resultBox.innerHTML = `${val} ${from} = <strong>${parseFloat(finalVal.toFixed(5))} ${to}</strong>`;
+    }
+
+    window.onload = function() { initCurrency(); }
+</script>
+
+</body>
+</html>
